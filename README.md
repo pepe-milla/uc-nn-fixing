@@ -30,10 +30,15 @@ cd reproduce
 reproduce_all
 ```
 
-It takes a couple of minutes, prints Tables 5 to 14 and writes Figures 3 and 4 into
+It takes a couple of minutes, prints Tables 5 to 16 and writes Figures 3 and 4 into
 `reproduce/figures`. It needs MATLAB (R2023b or later, because the networks are
 `dlnetwork` objects trained with `trainnet`) with the Deep Learning and Statistics
 toolboxes. No GAMS licence is required for this.
+
+`reproduce/fixed_sequence_check.m` compares, in the same way, the selection rule of the
+fixing bands used in the paper with a fixed-sequence (Learn then Test) selection, with
+and without a correction for the dependence between the hours of a day, and with a
+Bonferroni correction (Section 4.4).
 
 ## Re-running the campaigns
 
@@ -68,9 +73,10 @@ In `hydrothermal_base` there is no separate baseline script: the unassisted base
 produced with `generate_training_data_par.m`, changing the period, the time limit and
 the name of the output file, as its header explains. The labels of that case were
 generated with the same script and a time limit of 600 s; every campaign reported in the
-paper uses 1200 s.
+paper uses 1200 s. The labels of the other three cases were generated with the same time
+limit as their campaigns.
 
-The solver statistics of Table 12 are obtained by re-solving with the CPLEX log kept:
+The solver statistics of Table 13 are obtained by re-solving with the CPLEX log kept:
 `matlab/solver_metrics/scripts/run_solver_metrics.m`, summarised by `sm_summary.m`.
 
 ## Layout
@@ -105,6 +111,11 @@ the number of fixed variables.
   campaigns were re-read from the solver logs with a corrected parser
   (`matlab/thermal_extended/scripts/fix_comp_time.m`); the files distributed here
   contain the corrected values.
+- **Ramp rates.** The hourly ramp limits of the extended formulation are an assumption
+  of the study, set as a fraction of the maximum output of each technology (steam 40 %,
+  combined cycle 50 %, open-cycle gas turbine 75 %, diesel 100 %), of the same order as
+  those of the test system of Ostrowski, Anjos and Vannelli (2012). They are not the
+  official values of the units.
 
 ## Data
 

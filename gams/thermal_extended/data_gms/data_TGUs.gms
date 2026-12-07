@@ -499,8 +499,11 @@ Csu(i) start-up cost of the TGUs [�]
 /
 * Hourly ramp rates by technology, as a fraction of the maximum output:
 *   steam turbines 40 %, combined cycles 50 %, open-cycle gas turbines 75 %,
-*   diesel generators 100 %. These proportions follow the reference values
-*   of the standard UC test system. Note that for units 9-14 the resulting
+*   diesel generators 100 %. These proportions are an assumption of this
+*   study, of the same order as those of the test system of Ostrowski,
+*   Anjos and Vannelli (IEEE Trans. Power Syst., 2012), between about 40 %
+*   and 75 % of the maximum output and over 100 % for its smallest unit.
+*   Note that for units 9-14 the resulting
 *   limit exceeds the operating range (Pmax - Pmin) and therefore never
 *   binds, which is the expected behaviour for small fast-response units.
 RU(i) ramp-up power limit (MW:h)
